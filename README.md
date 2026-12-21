@@ -29,7 +29,7 @@ It installs Python if missing, downloads the project to `%USERPROFILE%\nosql-hel
    powershell -ExecutionPolicy Bypass -File install.ps1
    ```
    The script installs the dependencies, asks for the API key (saved to `secrets.ps1`, which is not in git) and creates the `NoSQL Helper` shortcut on the desktop.
-4. Launch the shortcut (a minimized PowerShell window appears), open the task in VS Code, press Ctrl+Alt, wait for the high beep, press Ctrl+V.
+4. Launch the shortcut (a PowerShell window appears, two short beeps mean it is running), open the task in VS Code, press Ctrl+Alt, wait for the high beep, press Ctrl+V.
 
 ## Settings
 

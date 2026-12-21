@@ -163,7 +163,9 @@ def poll_hotkey(combo: str) -> None:
 if __name__ == "__main__":
     if not API_KEY:
         sys.exit("Set LLM_API_KEY environment variable first")
-    print(f"Running. Hotkey: {HOTKEY}. Ctrl+C to exit.")
+    print(f"Running. Hotkey: {HOTKEY}. Ctrl+C to exit.", flush=True)
+    winsound.Beep(800, 80)
+    winsound.Beep(1200, 80)
     try:
         poll_hotkey(HOTKEY)
     except KeyboardInterrupt:

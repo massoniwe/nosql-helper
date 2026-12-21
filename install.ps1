@@ -14,7 +14,7 @@ $lnk = $shell.CreateShortcut("$desktop\NoSQL Helper.lnk")
 $lnk.TargetPath = "powershell.exe"
 $lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$dir\run.ps1`""
 $lnk.WorkingDirectory = $dir
-$lnk.WindowStyle = 7
+$lnk.WindowStyle = 1
 $lnk.Save()
 
 Write-Host "Done. Shortcut 'NoSQL Helper' created on the desktop."
