@@ -1,3 +1,4 @@
+import ctypes
 import os
 import re
 import sys
@@ -31,8 +32,9 @@ def beep(ok: bool) -> None:
 
 def wait_modifiers_released() -> None:
     deadline = time.time() + 3
+    user32 = ctypes.windll.user32
     while time.time() < deadline and any(
-        keyboard.is_pressed(k) for k in ("shift", "alt", "ctrl")
+        user32.GetAsyncKeyState(k) & 0x8000 for k in (0x10, 0x11, 0x12)
     ):
         time.sleep(0.02)
     time.sleep(0.05)
@@ -100,9 +102,35 @@ def on_hotkey() -> None:
     threading.Thread(target=run, daemon=True).start()
 
 
+VK = {"shift": 0x10, "ctrl": 0x11, "alt": 0x12, "space": 0x20}
+
+
+def vk_code(name: str) -> int:
+    if name in VK:
+        return VK[name]
+    if len(name) == 1:
+        return ord(name.upper())
+    raise ValueError(f"Unknown key in hotkey: {name}")
+
+
+def poll_hotkey(combo: str) -> None:
+    keys = [vk_code(k.strip()) for k in combo.lower().split("+")]
+    user32 = ctypes.windll.user32
+    was_down = False
+    while True:
+        down = all(user32.GetAsyncKeyState(k) & 0x8000 for k in keys)
+        if down and not was_down:
+            print("Hotkey pressed")
+            on_hotkey()
+        was_down = down
+        time.sleep(0.02)
+
+
 if __name__ == "__main__":
     if not API_KEY:
         sys.exit("Set LLM_API_KEY environment variable first")
-    keyboard.add_hotkey(HOTKEY, on_hotkey)
     print(f"Running. Hotkey: {HOTKEY}. Ctrl+C to exit.")
-    keyboard.wait()
+    try:
+        poll_hotkey(HOTKEY)
+    except KeyboardInterrupt:
+        pass
