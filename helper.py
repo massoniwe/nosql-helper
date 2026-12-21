@@ -9,16 +9,20 @@ import winsound
 import pyperclip
 import requests
 
-HOTKEY = os.getenv("HELPER_HOTKEY", "shift+alt")
+HOTKEY = os.getenv("HELPER_HOTKEY", "ctrl+alt")
 SELECT_ALL = os.getenv("HELPER_SELECT_ALL", "1") == "1"
 API_KEY = os.getenv("LLM_API_KEY", "")
 BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
 MODEL = os.getenv("LLM_MODEL", "gpt-4o")
 
 SYSTEM_PROMPT = (
-    "You are an expert in MongoDB. The user sends a task description. "
-    "Reply ONLY with the code that solves it (mongosh / JavaScript syntax: "
-    "db.collection.find / aggregate / updateMany etc.). "
+    "You are an expert in MongoDB. The user sends the full contents of their "
+    "editor file: a task description and possibly existing code (data setup, "
+    "schemas, earlier solutions). Use the exact collection, field, variable and "
+    "function names and the code style that already appear in the file; do not "
+    "invent new names and do not repeat code that already exists. "
+    "Reply ONLY with the new code that solves the task (mongosh / JavaScript "
+    "syntax: db.collection.find / aggregate / updateMany etc.). "
     "No explanations, no markdown fences. Brief comments in code are allowed."
 )
 
@@ -60,6 +64,9 @@ def grab_task() -> str:
         tap(0x11, ord("A"))
         time.sleep(0.05)
     tap(0x11, ord("C"))
+    if SELECT_ALL:
+        # drop the select-all so Ctrl+V appends instead of replacing the file
+        tap(0x11, 0x23)
     for _ in range(20):
         time.sleep(0.05)
         text = pyperclip.paste()
