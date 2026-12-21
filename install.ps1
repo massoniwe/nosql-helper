@@ -3,7 +3,8 @@ $dir = $PSScriptRoot
 python -m pip install -r "$dir\requirements.txt"
 
 if (-not (Test-Path "$dir\secrets.ps1")) {
-    $key = Read-Host "Paste LLM API key"
+    $key = $env:LLM_API_KEY
+    if (-not $key) { $key = Read-Host "Paste LLM API key" }
     "`$env:LLM_API_KEY = `"$key`"" | Set-Content "$dir\secrets.ps1"
 }
 

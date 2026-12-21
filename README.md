@@ -2,7 +2,19 @@
 
 Hotkey (Ctrl+Alt) copies the active editor file, sends it to an LLM and puts the MongoDB code in the clipboard. Then Ctrl+V.
 
-## Install on a new PC (Windows)
+## One-line install (Windows, PowerShell)
+
+Public repo:
+```powershell
+irm https://raw.githubusercontent.com/massoniwe/nosql-helper/main/bootstrap.ps1 | iex
+```
+Private repo (needs `gh auth login` once):
+```powershell
+gh api repos/massoniwe/nosql-helper/contents/bootstrap.ps1 -H "Accept: application/vnd.github.raw" | iex
+```
+It installs Python if missing, downloads the project to `%USERPROFILE%\nosql-helper`, asks for the API key and creates the desktop shortcut.
+
+## Install on a new PC manually (Windows)
 
 1. Install Python 3 (https://www.python.org/downloads/), tick "Add python.exe to PATH".
 2. Install Git and GitHub CLI, then log in (the repo is private):
