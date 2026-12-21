@@ -6,7 +6,6 @@ import threading
 import time
 import winsound
 
-import keyboard
 import pyperclip
 import requests
 
@@ -40,13 +39,27 @@ def wait_modifiers_released() -> None:
     time.sleep(0.05)
 
 
+def key_event(vk: int, up: bool = False) -> None:
+    ctypes.windll.user32.keybd_event(vk, 0, 2 if up else 0, 0)
+
+
+def tap(*vks: int) -> None:
+    for vk in vks:
+        key_event(vk)
+    for vk in reversed(vks):
+        key_event(vk, up=True)
+    time.sleep(0.03)
+
+
 def grab_task() -> str:
+    # unassigned key tapped while Alt is held: stops VS Code from focusing the menu bar on Alt release
+    tap(0xFF)
     wait_modifiers_released()
     pyperclip.copy("")
     if SELECT_ALL:
-        keyboard.send("ctrl+a")
+        tap(0x11, ord("A"))
         time.sleep(0.05)
-    keyboard.send("ctrl+c")
+    tap(0x11, ord("C"))
     for _ in range(20):
         time.sleep(0.05)
         text = pyperclip.paste()
