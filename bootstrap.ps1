@@ -13,7 +13,9 @@ Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 New-Item $tmp -ItemType Directory | Out-Null
 
 if (Get-Command gh -ErrorAction SilentlyContinue) {
-    gh repo clone $repo "$tmp\src" 2>$null
+    $ErrorActionPreference = "Continue"
+    gh repo clone $repo "$tmp\src" *>$null
+    $ErrorActionPreference = "Stop"
 }
 if (-not (Test-Path "$tmp\src")) {
     Invoke-WebRequest "https://github.com/$repo/archive/refs/heads/main.zip" -OutFile "$tmp\repo.zip"

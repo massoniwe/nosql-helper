@@ -10,7 +10,7 @@ irm https://raw.githubusercontent.com/massoniwe/nosql-helper/main/bootstrap.ps1 
 ```
 Private repo (needs `gh auth login` once):
 ```powershell
-gh api repos/massoniwe/nosql-helper/contents/bootstrap.ps1 -H "Accept: application/vnd.github.raw" | iex
+(gh api repos/massoniwe/nosql-helper/contents/bootstrap.ps1 -H "Accept: application/vnd.github.raw") -join "`n" | iex
 ```
 It installs Python if missing, downloads the project to `%USERPROFILE%\nosql-helper`, asks for the API key and creates the desktop shortcut.
 
