@@ -29,7 +29,17 @@ def beep(ok: bool) -> None:
     winsound.Beep(1200 if ok else 400, 120)
 
 
+def wait_modifiers_released() -> None:
+    deadline = time.time() + 3
+    while time.time() < deadline and any(
+        keyboard.is_pressed(k) for k in ("shift", "alt", "ctrl")
+    ):
+        time.sleep(0.02)
+    time.sleep(0.05)
+
+
 def grab_task() -> str:
+    wait_modifiers_released()
     pyperclip.copy("")
     if SELECT_ALL:
         keyboard.send("ctrl+a")
@@ -70,11 +80,14 @@ def run() -> None:
         old = pyperclip.paste()
         task = grab_task()
         if not task.strip():
+            print("Nothing was copied from the active window", file=sys.stderr)
             pyperclip.copy(old)
             beep(False)
             return
+        print(f"Task grabbed ({len(task)} chars), asking {MODEL}...")
         code = ask_llm(task)
         pyperclip.copy(code)
+        print("Done, answer is in clipboard:\n" + code)
         beep(True)
     except Exception as e:
         print("Error:", e, file=sys.stderr)
